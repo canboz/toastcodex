@@ -37,11 +37,11 @@ describe("configuration panel", () => {
   it("derives persistence from duration and restores the default", async () => {
     render(<Harness />);
     const slider = await screen.findByRole("slider", { name: "Duration" });
-    fireEvent.click(screen.getByRole("checkbox", { name: "Persistent (no auto-dismiss)" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Persistent (no auto-dismiss)" }));
     expect(config().durationMs).toBe(0);
     expect(screen.getByText("Persistent", { exact: true })).toBeVisible();
     expect(slider).toBeDisabled();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Persistent (no auto-dismiss)" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Persistent (no auto-dismiss)" }));
     expect(config().durationMs).toBe(3000);
     expect(slider).not.toBeDisabled();
   });
@@ -56,8 +56,8 @@ describe("configuration panel", () => {
     render(<Harness />);
     fireEvent.click(screen.getByRole("radio", { name: "Bottom Left" }));
     fireEvent.click(screen.getByRole("radio", { name: "Bounce" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Show icon" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Show close button" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Show icon" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Show close button" }));
     expect(config()).toMatchObject({ position: "bottom-left", animation: "bounce", showIcon: false, showCloseButton: false });
     expect(within(screen.getByRole("radiogroup", { name: "Position" })).getAllByRole("radio")).toHaveLength(6);
   });

@@ -35,7 +35,7 @@ describe("preset storage", () => {
     expect(write).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Apply preset Saved design" }));
     expect(screen.getByLabelText("Title")).toHaveValue("Saved title");
-    expect(screen.getByRole("checkbox", { name: "Persistent (no auto-dismiss)" })).toBeChecked();
+    expect(screen.getByRole("switch", { name: "Persistent (no auto-dismiss)" })).toBeChecked();
     expect(screen.getByLabelText("Background", { exact: true })).toHaveValue(preset.config.backgroundColor);
   });
 

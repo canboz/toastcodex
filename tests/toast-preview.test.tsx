@@ -109,8 +109,8 @@ describe("triggered toast lifecycle", () => {
 
   it("preserves position and animation snapshots and clears persistent toasts without close buttons", () => {
     render(<ToastBuilder />);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Persistent (no auto-dismiss)" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Show close button" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Persistent (no auto-dismiss)" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Show close button" }));
     fireEvent.click(screen.getByRole("button", { name: "Show Notification" }));
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Second toast" } });
     fireEvent.click(screen.getByRole("radio", { name: "Bottom Left" }));

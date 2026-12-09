@@ -14,7 +14,7 @@ describe("complete builder workflow", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Info" }));
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Release ready" } });
     fireEvent.change(screen.getByLabelText("Message"), { target: { value: "First line\nSecond line" } });
-    fireEvent.click(screen.getByRole("checkbox", { name: "Persistent (no auto-dismiss)" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Persistent (no auto-dismiss)" }));
     fireEvent.click(screen.getByRole("radio", { name: "Bottom Left" }));
     fireEvent.click(screen.getByRole("radio", { name: "Fade" }));
     fireEvent.change(screen.getByLabelText("Preset name"), { target: { value: "Release" } });
