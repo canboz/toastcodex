@@ -3,7 +3,7 @@ import { PanelHeading } from "./panel-heading";
 import type { Dispatch } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfigurationSection } from "./configuration-section";
-import { TOAST_ANIMATIONS, TOAST_POSITIONS } from "@/constants/toast";
+import { TOAST_ANIMATIONS } from "@/constants/toast";
 import type { BuilderAction, ToastConfig } from "@/types/toast";
 import { ColorField } from "./color-field";
 import { ContentFields } from "./content-fields";
@@ -11,6 +11,7 @@ import { DisplayOptions } from "./display-options";
 import { DurationControl } from "./duration-control";
 import { OptionSelector } from "./option-selector";
 import { ToastTypeSelector } from "./toast-type-selector";
+import { PositionSelector } from "./position-selector";
 
 function label(value: string) {
   return value.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
@@ -32,8 +33,7 @@ export function ConfigurationPanel({ config, dispatch }: {
         <ConfigurationSection title="Placement & timing" icon={Timer}>
           <DurationControl durationMs={config.durationMs} onDurationChange={(durationMs) => update({ durationMs })}
             onPersistenceChange={(persistent) => dispatch({ type: "config/setPersistence", persistent })} />
-          <OptionSelector label="Position" value={config.position} onChange={(position) => update({ position })}
-            options={TOAST_POSITIONS.map((position) => ({ value: position, label: label(position) }))} className="sm:grid-cols-3" />
+          <PositionSelector value={config.position} onChange={(position) => update({ position })} />
         </ConfigurationSection>
         <ConfigurationSection title="Appearance" icon={Palette}>
           <div className="grid min-w-0 gap-3 sm:grid-cols-2">
