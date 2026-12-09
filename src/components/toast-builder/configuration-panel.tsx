@@ -3,14 +3,14 @@ import { PanelHeading } from "./panel-heading";
 import type { Dispatch } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfigurationSection } from "./configuration-section";
-import { TOAST_ANIMATIONS, TOAST_POSITIONS, TOAST_TYPES } from "@/constants/toast";
-import { TOAST_ICONS } from "@/constants/toast-icons";
+import { TOAST_ANIMATIONS, TOAST_POSITIONS } from "@/constants/toast";
 import type { BuilderAction, ToastConfig } from "@/types/toast";
 import { ColorField } from "./color-field";
 import { ContentFields } from "./content-fields";
 import { DisplayOptions } from "./display-options";
 import { DurationControl } from "./duration-control";
 import { OptionSelector } from "./option-selector";
+import { ToastTypeSelector } from "./toast-type-selector";
 
 function label(value: string) {
   return value.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
@@ -26,11 +26,7 @@ export function ConfigurationPanel({ config, dispatch }: {
       <PanelHeading icon={SlidersHorizontal} title="Configuration" description="Make every notification your own." />
       <CardContent className="space-y-4 [&>fieldset+fieldset]:border-t [&>fieldset+fieldset]:pt-4">
         <ConfigurationSection title="Content" icon={TextCursorInput}>
-          <OptionSelector label="Type" value={config.type} onChange={(toastType) => dispatch({ type: "config/setType", toastType })}
-            className="grid-cols-2 sm:grid-cols-4" options={TOAST_TYPES.map((type) => {
-              const Icon = TOAST_ICONS[type];
-              return { value: type, label: label(type), icon: <Icon aria-hidden="true" className="size-4 shrink-0" /> };
-            })} />
+          <ToastTypeSelector value={config.type} onChange={(toastType) => dispatch({ type: "config/setType", toastType })} />
           <ContentFields config={config} onChange={update} />
         </ConfigurationSection>
         <ConfigurationSection title="Placement & timing" icon={Timer}>
