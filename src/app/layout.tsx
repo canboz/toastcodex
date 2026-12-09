@@ -3,8 +3,8 @@ import "./globals.css";
 import { THEME_INITIALIZER } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Toastcodex",
-  description: "Built with Next.js.",
+  title: "Toast Builder",
+  description: "Customize toast notifications, test their behavior, save presets, and copy a reusable TypeScript configuration.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

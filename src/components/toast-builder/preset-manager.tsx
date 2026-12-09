@@ -1,4 +1,4 @@
-import { useId, useState, type Dispatch, type FormEvent } from "react";
+import { useId, useRef, useState, type Dispatch, type FormEvent } from "react";
 import { Save, Trash2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ export function PresetManager({ presets, dispatch, ready, warning }: {
   const id = useId();
   const [name, setName] = useState("");
   const [error, setError] = useState(false);
+  const nameInput = useRef<HTMLInputElement>(null);
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!ready) return;
@@ -43,7 +44,10 @@ export function PresetManager({ presets, dispatch, ready, warning }: {
                   <span className="min-w-0 wrap-anywhere">{preset.name}</span>
                 </Button>
                 <Button variant="ghost" size="icon" aria-label={`Delete preset ${preset.name}`}
-                  onClick={() => dispatch({ type: "preset/delete", id: preset.id })}><Trash2 aria-hidden="true" /></Button>
+                  onClick={() => {
+                    dispatch({ type: "preset/delete", id: preset.id });
+                    nameInput.current?.focus();
+                  }}><Trash2 aria-hidden="true" /></Button>
               </li>
             ))}
           </ul>
@@ -51,7 +55,7 @@ export function PresetManager({ presets, dispatch, ready, warning }: {
         <form onSubmit={save} className="space-y-2">
           <Label htmlFor={id}>Preset name</Label>
           <div className="flex min-w-0 flex-wrap gap-2">
-            <Input id={id} value={name} disabled={!ready} onChange={(event) => { setName(event.target.value); setError(false); }}
+            <Input ref={nameInput} id={id} value={name} disabled={!ready} onChange={(event) => { setName(event.target.value); setError(false); }}
               placeholder="My notification" aria-invalid={error} aria-describedby={error ? `${id}-error` : undefined} className="h-10 min-w-0 flex-1 basis-40" />
             <Button type="submit" disabled={!ready} className="h-10"><Save aria-hidden="true" />Save preset</Button>
           </div>

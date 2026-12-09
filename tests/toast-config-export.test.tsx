@@ -5,10 +5,25 @@ import { CodeExportPanel } from "@/components/toast-builder/code-export-panel";
 import { DEFAULT_TOAST_CONFIG } from "@/constants/toast";
 import { generateToastConfig } from "@/lib/toast/code-export";
 import { useCopyCode } from "@/hooks/use-copy-code";
+import path from "node:path";
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("configuration export", () => {
+  it("type-checks as a standalone TypeScript module with no project imports", () => {
+    const filename = path.resolve(".next/toast.config.ts").replaceAll("\\", "/");
+    const code = generateToastConfig(DEFAULT_TOAST_CONFIG);
+    const options: ts.CompilerOptions = { strict: true, noEmit: true, types: [], skipLibCheck: true,
+      target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext };
+    const host = ts.createCompilerHost(options);
+    const original = host.getSourceFile.bind(host);
+    host.getSourceFile = (file, version, onError, shouldCreateNewSourceFile) =>
+      file.replaceAll("\\", "/") === filename ? ts.createSourceFile(file, code, version, true)
+        : original(file, version, onError, shouldCreateNewSourceFile);
+    const program = ts.createProgram([filename], options, host);
+    expect(ts.getPreEmitDiagnostics(program).map((diagnostic) =>
+      ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"))).toEqual([]);
+  }, 20000);
   it("exports only public fields and safely preserves special characters", () => {
     const config = { ...DEFAULT_TOAST_CONFIG, title: '"quotes" `ticks` ${code} </script>',
       message: "Line 1\nLine 2\\ 🎉", $id: "private", _internal: true };

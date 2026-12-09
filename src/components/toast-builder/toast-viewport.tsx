@@ -9,7 +9,7 @@ export function ToastViewport({ toasts, onDismiss, bounded = false }: {
   bounded?: boolean;
 }) {
   return (
-    <div role="region" aria-label="Triggered notifications" className={bounded ? "tb-viewport tb-viewport-bounded" : "tb-viewport tb-viewport-fixed"}>
+    <div role="region" aria-label="Triggered notifications" tabIndex={bounded ? 0 : undefined} className={bounded ? "tb-viewport tb-viewport-bounded" : "tb-viewport tb-viewport-fixed"}>
       {bounded && toasts.length === 0 && <p className="tb-empty">Show a notification to test its behavior.</p>}
       <div className="toast-preview-layer">
       {TOAST_POSITIONS.map((position) => {
