@@ -26,16 +26,7 @@ export function isToastConfig(value: unknown): value is ToastConfig {
     && TOAST_ANIMATIONS.some((animation) => animation === config.animation);
 }
 
-/** Select only public fields; storage metadata must never become configuration. */
-export function copyToastConfig(config: Readonly<ToastConfig>): ToastConfig {
-  return {
-    type: config.type, title: config.title, message: config.message,
-    durationMs: config.durationMs, position: config.position,
-    backgroundColor: config.backgroundColor, textColor: config.textColor,
-    showIcon: config.showIcon, showCloseButton: config.showCloseButton,
-    animation: config.animation,
-  };
-}
+export { copyToastConfig } from "@/lib/toast/copy-config";
 
 export function isToastPreset(value: unknown): value is ToastPreset {
   if (typeof value !== "object" || value === null) return false;

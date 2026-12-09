@@ -3,13 +3,14 @@ import type { ToastInstance } from "@/types/toast";
 import { ToastItem } from "./toast-item";
 import "./toast-preview.css";
 
-export function ToastViewport({ toasts, onDismiss }: {
+export function ToastViewport({ toasts, onDismiss, bounded = false }: {
   toasts: readonly ToastInstance[];
   onDismiss: (id: string) => void;
+  bounded?: boolean;
 }) {
   return (
-    <div role="region" aria-label="Triggered notifications" className="toast-preview-canvas relative h-100 min-w-0 overflow-auto rounded-lg border border-dashed bg-muted/30">
-      {toasts.length === 0 && <p className="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">Show a notification to test its behavior.</p>}
+    <div role="region" aria-label="Triggered notifications" className={bounded ? "tb-viewport tb-viewport-bounded" : "tb-viewport tb-viewport-fixed"}>
+      {bounded && toasts.length === 0 && <p className="tb-empty">Show a notification to test its behavior.</p>}
       <div className="toast-preview-layer">
       {TOAST_POSITIONS.map((position) => {
         const stack = toasts.filter((toast) => toast.position === position);
@@ -28,6 +29,11 @@ export function ToastViewport({ toasts, onDismiss }: {
           </div>
         );
       })}
+      </div>
+      <div className="tb-announcements" role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions">
+        {toasts.filter((toast) => toast.phase !== "exiting").map((toast) => (
+          <p key={toast.id}>{toast.type}: {toast.title} {toast.message}</p>
+        ))}
       </div>
     </div>
   );

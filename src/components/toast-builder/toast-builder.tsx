@@ -4,6 +4,7 @@ import { useToastBuilder } from "@/hooks/use-toast-builder";
 import { ConfigurationPanel } from "./configuration-panel";
 import { PreviewPanel } from "./preview-panel";
 import { PresetManager } from "./preset-manager";
+import { CodeExportPanel } from "./code-export-panel";
 
 export function ToastBuilder() {
   const { state, dispatch, presetStorage } = useToastBuilder();
@@ -13,6 +14,7 @@ export function ToastBuilder() {
       <div className="min-w-0 space-y-6">
         <PreviewPanel config={state.config} />
         <PresetManager presets={state.presets} dispatch={dispatch} {...presetStorage} />
+        <CodeExportPanel config={state.config} />
       </div>
     </div>
   );

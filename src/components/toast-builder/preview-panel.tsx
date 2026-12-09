@@ -19,12 +19,7 @@ export function PreviewPanel({ config }: { config: Readonly<ToastConfig> }) {
           <Button onClick={() => showToast(config)}><Play aria-hidden="true" />Show Notification</Button>
           <Button variant="outline" disabled={toasts.length === 0} onClick={clearToasts}><Trash2 aria-hidden="true" />Clear notifications</Button>
         </div>
-        <ToastViewport toasts={toasts} onDismiss={dismissToast} />
-        <div className="sr-only" role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions">
-          {toasts.filter((toast) => toast.phase !== "exiting").map((toast) => (
-            <p key={toast.id}>{toast.type}: {toast.title} {toast.message}</p>
-          ))}
-        </div>
+        <ToastViewport toasts={toasts} onDismiss={dismissToast} bounded />
       </CardContent>
     </Card>
   );

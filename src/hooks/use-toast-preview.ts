@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { REDUCED_MOTION_QUERY, TOAST_ANIMATION_MS } from "@/constants/toast-animation";
-import { copyToastConfig } from "@/lib/toast/validation";
+import { copyToastConfig } from "@/lib/toast/copy-config";
 import type { ToastConfig, ToastInstance } from "@/types/toast";
 
 type Timer = ReturnType<typeof setTimeout>;
@@ -12,7 +12,7 @@ function prefersReducedMotion() {
   return typeof window.matchMedia === "function" && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
-export function useToastPreview() {
+export function useToasts() {
   const [toasts, setToasts] = useState<ToastInstance[]>([]);
   const instances = useRef(new Map<string, ToastInstance>());
   const timers = useRef(new Map<string, ToastTimers>());
@@ -104,3 +104,5 @@ export function useToastPreview() {
 
   return { toasts, showToast, dismissToast, clearToasts };
 }
+
+export { useToasts as useToastPreview };
