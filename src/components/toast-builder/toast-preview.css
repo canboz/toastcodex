@@ -1,8 +1,8 @@
-.tb-viewport { box-sizing: border-box; min-width: 0; font-family: Arial, Helvetica, sans-serif; }
-.tb-viewport-bounded { position: relative; height: 400px; overflow: auto; border: 1px dashed var(--border, #cbd5e1); border-radius: 8px; background: color-mix(in srgb, var(--muted, #f1f5f9) 30%, transparent); }
+.tb-viewport { box-sizing: border-box; min-width: 0; font-family: var(--font-sans, Arial, Helvetica, sans-serif); }
+.tb-viewport-bounded { position: relative; height: 340px; overflow: auto; border: 1px solid var(--border, #cbd5e1); border-radius: 10px; background-color: var(--background); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 18px 18px; }
 .tb-viewport-bounded:focus-visible { outline: 2px solid var(--ring, #64748b); outline-offset: 3px; }
 .tb-viewport-fixed { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: auto; }
-.tb-empty { display: flex; height: 100%; align-items: center; justify-content: center; margin: 0; padding: 24px; text-align: center; font-size: 14px; color: var(--muted-foreground, #64748b); }
+.tb-empty { display: flex; height: 100%; align-items: center; justify-content: center; margin: 0; padding: 24px; text-align: center; font-size: 12px; color: var(--muted-foreground, #64748b); }
 .tb-toast { box-sizing: border-box; display: flex; width: 100%; min-width: 0; max-width: 350px; flex-direction: row; align-items: flex-start; gap: 12px; border: 0; border-radius: 12px; padding: 16px; box-shadow: 0 8px 20px rgb(0 0 0 / 15%); overflow: hidden; }
 .tb-toast-icon { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
 .tb-toast-text { min-width: 0; flex: 1; overflow-wrap: anywhere; }

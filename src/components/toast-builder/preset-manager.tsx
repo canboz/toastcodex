@@ -1,6 +1,8 @@
+import { Bookmark } from "lucide-react";
+import { PanelHeading } from "./panel-heading";
 import { useId, useRef, useState, type Dispatch, type FormEvent } from "react";
 import { Save, Trash2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,14 +28,11 @@ export function PresetManager({ presets, dispatch, ready, warning }: {
   }
   return (
     <Card className="min-w-0">
-      <CardHeader>
-        <h2 className="text-lg font-semibold">Saved presets</h2>
-        <CardDescription>Keep your favorite configurations in this browser.</CardDescription>
-      </CardHeader>
+      <PanelHeading icon={Bookmark} title="Saved presets" description="Keep your favorite configurations in this browser." />
       <CardContent className="space-y-4">
         {warning && <p role="status" className="text-sm text-muted-foreground">{warning}</p>}
         {!ready ? <p className="text-sm text-muted-foreground">Loading presets…</p> : presets.length === 0 ? (
-          <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">No presets saved yet.</p>
+          <p className="rounded-lg border border-dashed bg-background/70 px-6 py-8 text-center text-sm text-muted-foreground">No presets saved yet.</p>
         ) : (
           <ul className="space-y-2" aria-label="Saved presets">
             {presets.map((preset) => (

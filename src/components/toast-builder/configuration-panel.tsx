@@ -1,5 +1,7 @@
+import { SlidersHorizontal } from "lucide-react";
+import { PanelHeading } from "./panel-heading";
 import type { Dispatch } from "react";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { TOAST_ANIMATIONS, TOAST_POSITIONS, TOAST_TYPES } from "@/constants/toast";
 import { TOAST_ICONS } from "@/constants/toast-icons";
@@ -21,10 +23,7 @@ export function ConfigurationPanel({ config, dispatch }: {
   const update = (patch: Partial<Omit<ToastConfig, "type">>) => dispatch({ type: "config/update", patch });
   return (
     <Card className="min-w-0">
-      <CardHeader>
-        <h2 className="text-lg font-semibold">Configuration</h2>
-        <CardDescription>Make every notification your own.</CardDescription>
-      </CardHeader>
+      <PanelHeading icon={SlidersHorizontal} title="Configuration" description="Make every notification your own." />
       <CardContent className="space-y-6">
         <OptionSelector label="Type" value={config.type} onChange={(toastType) => dispatch({ type: "config/setType", toastType })}
           options={TOAST_TYPES.map((type) => {

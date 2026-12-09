@@ -1,4 +1,6 @@
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Monitor } from "lucide-react";
+import { PanelHeading } from "./panel-heading";
+import { Card, CardContent } from "@/components/ui/card";
 import type { ToastConfig } from "@/types/toast";
 import { Button } from "@/components/ui/button";
 import { Play, Trash2 } from "lucide-react";
@@ -19,10 +21,7 @@ export function PreviewPanel({ config }: { config: Readonly<ToastConfig> }) {
   }
   return (
     <Card className="min-w-0">
-      <CardHeader>
-        <h2 className="text-lg font-semibold">Live preview</h2>
-        <CardDescription>Show a notification to preview your current settings.</CardDescription>
-      </CardHeader>
+      <PanelHeading icon={Monitor} title="Live preview" description="Show a notification to preview your current settings." badge="Interactive" />
       <CardContent className="space-y-3">
         <p className="text-xs leading-relaxed text-muted-foreground">Each notification keeps the settings it was created with.</p>
         <div className="flex flex-wrap gap-2">

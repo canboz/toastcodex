@@ -26,10 +26,10 @@ export function OptionSelector<T extends string>({ label, value, options, onChan
       }} className={cn("grid grid-cols-2 gap-2", className)}>
         {options.map((option) => (
           <Label key={option.value} htmlFor={`${id}-${option.value}`}
-            className="relative flex min-h-12 min-w-0 cursor-pointer items-center gap-2 rounded-lg border p-3 transition-colors hover:bg-muted has-data-checked:border-primary has-data-checked:bg-primary/5 has-focus-visible:ring-2 has-focus-visible:ring-ring">
+            className="relative flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-border/80 bg-background/40 px-2.5 py-2 transition-all hover:border-primary/40 hover:bg-accent/50 has-data-checked:border-primary/60 has-data-checked:bg-primary/8 has-data-checked:text-primary has-data-checked:shadow-xs has-focus-visible:ring-2 has-focus-visible:ring-ring">
             <RadioGroupItem id={`${id}-${option.value}`} value={option.value} className="after:hidden" />
             {option.icon}
-            <span className="min-w-0 break-words text-xs leading-snug sm:text-sm">{option.label}</span>
+            <span className="min-w-0 break-words text-xs leading-snug">{option.label}</span>
           </Label>
         ))}
       </RadioGroup>
