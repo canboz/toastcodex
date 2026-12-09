@@ -1,3 +1,20 @@
+# Project Instructions
+
+- Use Next.js 16 with the App Router.
+- Use TypeScript with strict type safety.
+- Use Tailwind CSS v4 for styling.
+- Use shadcn/ui for all reusable UI components.
+- Use Lucide React for icons.
+- Use Server Components by default.
+- Use Client Components where interactivity or browser APIs are required.
+- Keep components small, reusable, and maintainable.
+- Separate UI components, types, constants, hooks, and utility functions.
+- Avoid unnecessary dependencies.
+- Do not use third-party toast libraries. Implement the toast preview from scratch.
+- Keep the application responsive and accessible.
+- Run linting and relevant tests after major changes.
+- Do not modify unrelated files.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
