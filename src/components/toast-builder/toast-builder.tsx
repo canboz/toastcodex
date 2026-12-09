@@ -3,13 +3,17 @@
 import { useToastBuilder } from "@/hooks/use-toast-builder";
 import { ConfigurationPanel } from "./configuration-panel";
 import { PreviewPanel } from "./preview-panel";
+import { PresetManager } from "./preset-manager";
 
 export function ToastBuilder() {
-  const { state, dispatch } = useToastBuilder();
+  const { state, dispatch, presetStorage } = useToastBuilder();
   return (
     <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <ConfigurationPanel config={state.config} dispatch={dispatch} />
-      <PreviewPanel config={state.config} />
+      <div className="min-w-0 space-y-6">
+        <PreviewPanel config={state.config} />
+        <PresetManager presets={state.presets} dispatch={dispatch} {...presetStorage} />
+      </div>
     </div>
   );
 }

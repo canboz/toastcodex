@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { THEME_INITIALIZER } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "Toastcodex",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full font-sans antialiased">
+    <html lang="en" className="h-full font-sans antialiased" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_INITIALIZER }} /></head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
