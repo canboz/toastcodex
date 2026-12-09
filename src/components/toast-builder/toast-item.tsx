@@ -25,6 +25,7 @@ export function ToastItem({ config, onDismiss }: ToastItemProps) {
           aria-hidden="true"
           data-slot="toast-icon"
           className="tb-toast-icon"
+          strokeWidth={1.75}
         />
       )}
       <div className="tb-toast-text">
