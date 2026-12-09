@@ -1,0 +1,54 @@
+import type { Dispatch } from "react";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { TOAST_ANIMATIONS, TOAST_POSITIONS, TOAST_TYPES } from "@/constants/toast";
+import { TOAST_ICONS } from "@/constants/toast-icons";
+import type { BuilderAction, ToastConfig } from "@/types/toast";
+import { ColorField } from "./color-field";
+import { ContentFields } from "./content-fields";
+import { DisplayOptions } from "./display-options";
+import { DurationControl } from "./duration-control";
+import { OptionSelector } from "./option-selector";
+
+function label(value: string) {
+  return value.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+}
+
+export function ConfigurationPanel({ config, dispatch }: {
+  config: Readonly<ToastConfig>;
+  dispatch: Dispatch<BuilderAction>;
+}) {
+  const update = (patch: Partial<Omit<ToastConfig, "type">>) => dispatch({ type: "config/update", patch });
+  return (
+    <Card className="min-w-0">
+      <CardHeader>
+        <h2 className="text-lg font-semibold">Configuration</h2>
+        <CardDescription>Make every notification your own.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <OptionSelector label="Type" value={config.type} onChange={(toastType) => dispatch({ type: "config/setType", toastType })}
+          options={TOAST_TYPES.map((type) => {
+            const Icon = TOAST_ICONS[type];
+            return { value: type, label: label(type), icon: <Icon aria-hidden="true" className="size-4 shrink-0" /> };
+          })} />
+        <ContentFields config={config} onChange={update} />
+        <DurationControl durationMs={config.durationMs} onDurationChange={(durationMs) => update({ durationMs })}
+          onPersistenceChange={(persistent) => dispatch({ type: "config/setPersistence", persistent })} />
+        <OptionSelector label="Position" value={config.position} onChange={(position) => update({ position })}
+          options={TOAST_POSITIONS.map((position) => ({ value: position, label: label(position) }))} className="sm:grid-cols-3" />
+        <Separator />
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-medium">Style</legend>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <ColorField label="Background" value={config.backgroundColor} onChange={(backgroundColor) => update({ backgroundColor })} />
+            <ColorField label="Text color" value={config.textColor} onChange={(textColor) => update({ textColor })} />
+          </div>
+        </fieldset>
+        <Separator />
+        <DisplayOptions config={config} onChange={update} />
+        <OptionSelector label="Animation" value={config.animation} onChange={(animation) => update({ animation })}
+          options={TOAST_ANIMATIONS.map((animation) => ({ value: animation, label: label(animation) }))} className="sm:grid-cols-3" />
+      </CardContent>
+    </Card>
+  );
+}
